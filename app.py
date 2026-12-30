@@ -48,8 +48,10 @@ Be polite, friendly and conversational."""
         )
         return response.choices[0].message.content
 
-    except Exception:
-        return "Sorry! Sowmi AI is temporarily unavailable. Please try again."
+    except Exception as e:
+        print("Sowmi AI API error:", type(e).__name__, str(e))
+        return "Sowmi AI is having a connection problem. Please try again."
+
 
 demo = gr.ChatInterface(
     fn=chat,
