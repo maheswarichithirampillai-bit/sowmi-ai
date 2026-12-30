@@ -1,6 +1,7 @@
 import os
 import gradio as gr
 from huggingface_hub import InferenceClient
+
 HF_TOKEN = os.getenv("HF_TOKEN")
 
 client = InferenceClient(
@@ -38,7 +39,6 @@ def chat(message, history):
             max_tokens=512,
             temperature=0.7
         )
-
         return response.choices[0].message.content
 
     except Exception:
@@ -46,7 +46,6 @@ def chat(message, history):
 
 demo = gr.ChatInterface(
     fn=chat,
-    type="messages",
     title="✨ Sowmi AI",
     description="Your friendly AI assistant!"
 )
